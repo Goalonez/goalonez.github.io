@@ -15,7 +15,7 @@ date: 2026-06-26 16:08:49
 - 感觉配置做得很糙
 ### OpenCode
 - 切换模型方便点
-- 被Pi替换了
+- 太重了，被Pi替换了
 
 ## 客户端
 ### Codex App
@@ -27,12 +27,19 @@ date: 2026-06-26 16:08:49
 ### ChatGPT
 - 主要是用iOS端，通过移动端远程控制codex
 ![](assets/记录一下目前用到的AI生态-202606261529.png)
-### [CC Switch](https://github.com/farion1231/cc-switch)
-- 快速切换配置
-- 统一管理多个agent的mcp、skills、全局提示词、会话记录
+### [Magpie](https://github.com/yetone/magpie)
+- 替换了CC Switch
+- 统一管理agent的配置、模型、mcp、skills、全局提示词、会话记录、反代
+- 支持插件
 - 其他选择
+    - [CC Switch](https://github.com/farion1231/cc-switch)
     - [AI Toolbox](https://github.com/coulsontl/ai-toolbox)
-![](assets/记录一下目前用到的AI生态-202606261533.png)
+#### 客户端
+![](assets/记录一下目前用到的AI生态-202611051015.png)
+
+#### docker网关版本
+![](assets/记录一下目前用到的AI生态-202611051017.png)
+
 ### [Kelivo](https://github.com/Chevey339/kelivo)
 - 纯聊天客户端
 - 支持mcp，例如可以把滴答清单mcp接入来编排TODO List
@@ -86,49 +93,14 @@ date: 2026-06-26 16:08:49
 ## MCP
 ### [滴答清单mcp](https://help.dida365.com/articles/7438132116019216384)
 - 接到hermes
-### ~~[chrome-devtools-mcp](https://github.com/ChromeDevTools/chrome-devtools-mcp)~~
-- 控制浏览器
-### ~~[universal-db-mcp](https://github.com/Anarkh-Lee/universal-db-mcp)~~
-- 接入各种类型的数据库
 
 ## Skills
 ### [zyes](https://github.com/Goalonez/zyes)
 - 自己结合mattpocock skills、trellis定制的精简版Skills工作流
-### [skill-creator](https://github.com/anthropics/skills)
-- 创建skills(codex自带了)
-### [find-docs](https://github.com/upstash/context7)
-- 搭配context7的CLI使用
-### [playwright-cli](https://github.com/microsoft/playwright-cli)
-- 控制浏览器，搭配Playwright CLI使用
-### [dbx-readonly-cli](https://github.com/Goalonez/dbx-readonly-cli)
-- 搭配DBX的CLI使用，默认只读数据库
-### [OfficeCLI](https://github.com/iOfficeAI/OfficeCLI)
-- 处理Office
-### [Obsidian Skills](https://github.com/kepano/obsidian-skills)
-- 操控Obsidian CLI
-### [hindsight skills](https://github.com/vectorize-io/hindsight/tree/main/skills)
-- 连接统一记忆
-### ~~[karpathy-guidelines](https://github.com/forrestchang/andrej-karpathy-skills)~~
-- 编码规范
-- 精简到全局AGENTS.md了
-### ~~[docx](https://github.com/anthropics/skills)~~
-- 处理word
-### ~~[pdf](https://github.com/anthropics/skills)~~
-- 处理pdf
-### ~~[pptx](https://github.com/anthropics/skills)~~
-- 处理ppt
-### ~~[xlsx](https://github.com/anthropics/skills)~~
-- 处理excel
-### ~~[grill-me](https://github.com/mattpocock/skills)~~
-- 进行采访式问答进行需求明确
-- trellis已经集成
-- zyes也集成了
-### ~~[frontend-dev](https://github.com/MiniMax-AI/skills)~~
-- 前端
-### ~~[ui-ux-pro-max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill)~~
-- 前端
-### ~~[taste-skill](https://github.com/Leonxlnx/taste-skill)~~
-- 前端
+
+### 其他
+- 部分skills需要搭配对应的cli，可以去对应github仓库安装
+![](assets/记录一下目前用到的AI生态-202611051020.png)
 
 ## Pi插件
 
@@ -147,60 +119,12 @@ date: 2026-06-26 16:08:49
 - 配置`webdav`备份
 ### @llblab/pi-telegram
 - 接入`telegram`进行远程控制
-### pi-observational-memory
-- 长会话防偏移
-```
- "observational-memory": {
-    "observeAfterTokens": 20000,
-    "reflectAfterTokens": 40000,
-    "compactAfterTokens": 81000,
-    "compactAfterTokensMode": "ratio",
-    "compactAfterTokensRatio": 0.6,
-    "observationsPoolMaxTokens": 20000,
-    "observationsPoolTargetTokens": 10000,
-    "agentMaxTurns": 8,
-    "model": {
-      "provider": "goalonez",
-      "id": "gpt-5.6-luna",
-      "thinking": "low"
-    },
-    "passive": false,
-    "debugLog": false
-  }
-```
 ### @gotgenes/pi-subagents
 - 子代理
 - 关闭了默认的Plan子代理，只留了另外两个
-### ~~@ff-labs/pi-fff~~
-- 替代内置的 `grep` 和 `find`
-### ~~pi-context-view~~
-- 查看上下文占用
-### ~~pi-tool-display~~
-- opencode风格美化
-- 跟`pi-hashline-edit-pro`冲突
-- 如果装了`pi-zentui`，最好把配置里的`enableNativeUserMessageBox`改成`false`
-### ~~@juicesharp/rpiv-todo~~
-- 增加一个todo视图
-### ~~[magic-context](https://github.com/cortexkit/magic-context)~~
-- 记忆，接了hindsight所以就去掉了，不寻求多Agent共享记忆的话建议还是用这个，效果还是不错的
-- 如果装了rpiv-todo，需要把magic-context自带的todo关掉
-    - `~/.config/cortexkit/magic-context.jsonc`设置`todowrite.enabled`为`false`
-    - [Configuration \| Magic Context](https://docs.cortexkit.io/magic-context/reference/configuration/#top-level-switches)
-### ~~pi-hashline-edit-pro~~
-- 把内置的 `read` 和 `edit` 替换成哈希版
-- 跟pi-tool-display冲突了
-### ~~pi-wtf~~
-- 终止当前消息，会自动触发`pi-workspace-history`回退改动
-### ~~pi-codex-goal~~
-- 类似codex的`goal`
-### ~~pi-markdown-preview~~
-- markdown预览
-### ~~pi-nano-context~~
-- 一个UI的增强插件，显示各种上下文占用情况
-- 跟pi-zentui底部状态栏冲突
-### ~~@gotgenes/pi-permission-system~~
-- 权限控制
-- 等以后有自动审批再看看，目前感觉无论怎么配置用起来都不是很舒服，而且在代码中还有强制规则，而非完全遵循自定义配置
+### npm:@buyong/pi-codex-auto-review
+- 自动审批
+
 ## 全局提示词
 
 - 模型越来越强，大部分能力都可以交还给模型，感觉不需要定义太多边界了
@@ -213,19 +137,29 @@ date: 2026-06-26 16:08:49
 ## 语言
 
 - 默认简体中文；代码、路径、命令、标识符保持原样。包括输出需要落地的文档也请使用简体中文。
+- 不该出现的内容不应该被显式禁止，直接不提才能保证上下文不出现噪音，不要出现类似"番茄炒蛋（不加东坡肉版）"这种笑话。
 
 ## 长期记忆
-Hindsight <bank-id> 为 `coding`，作为个人长期记忆使用。原则是读多写少、宁缺毋滥。非平凡编码、排障、设计、配置、调研分析、项目约定、个人偏好相关任务开始前先 recall。简单闲聊、翻译、一次性问答、小改动不主动 recall。复杂任务结束时主动判断是否有值得 retain 的长期结论，仅 retain 长期有用的信息：明确个人偏好、稳定工作习惯、项目约定、技术决策、可复用排障结论、有效命令/失败原因、常见坑和 workaround。不保存临时状态、一次性指令、普通聊天、未确认推测、敏感信息、密钥凭证、大段日志或可从代码直接读取的普通实现细节。用户明确要求“记住”时可直接retain。不确定时先询问。连接失败不阻塞任务。
+
+Hindsight `<bank-id>` 为 `coding`，作为个人长期记忆使用，原则是读多写少、宁缺毋滥。
+- 非平凡编码、排障、设计、配置、调研或项目约定相关任务开始前先 recall；简单闲聊、翻译、一次性问答和小改动不主动 recall。
+- 非平凡任务在最终答复、计划归档或用户确认完成前，必须做一次长期记忆价值检查；检查不代表必须 retain。若用户后续纠正了业务口径、项目约定、个人偏好或集成规则，收尾前须重新检查，确认有期价值时实际执行 retain。
+- 仅 retain 跨任务仍有用的个人偏好、项目约定、技术决策及原因、业务或集成规则、权限边界、可复用排障结论、有效命令、失败原因和 workaround。
+- 不保存临时状态、一次性指令、普通聊天、未确认推测、敏感信息、密钥凭证、大段日志、完整计划或可从代码直接读取的普通实现细节；但代码背后不明显的业务原因、适用边界和可复用约定仍可retain。
+- 代码、Git、项目文档和 Zyes 不能替代 Hindsight 的收尾检查；使用 Zyes 时不复制计划和进度，只提炼少量长期结论。
+- 用户明确要求“记住”时可直接 retain；不确定时先询问。连接失败不阻塞任务。
 
 ## 环境与工具
 
 - **环境管理**：使用 `mise`。当前目录版本用 `mise list`，全局默认版本用 `mise list -g`。只有pnpm由corepack管理。
 - **Python**：优先使用 `uv` 管理虚拟环境和依赖。
 - **可用工具**：
+  - 长期记忆：`hindsight skills` + `hindsight CLI`
   - 数据库：`dbx skills` + `dbx-app CLI`
   - 官方文档：`find-docs skills` + `ctx7 CLI`
-  - 浏览器：`playwright skills` + `playwright CLI`
+  - 浏览器：`chrome-devtools-cli skills` + `chrome-devtools-mcp@latest CLI`
   - Office：`officecli skills` + `officecli CLI`
+  - Github：`gh cli`
 - **所需工具未安装时，不要自行全局安装，先询问用户**
 
 ## 安全边界
@@ -241,7 +175,11 @@ Hindsight <bank-id> 为 `coding`，作为个人长期记忆使用。原则是读
 
 ## 代码风格
 
-代码实现必须遵循最小实现原则：优先复用现有代码和项目既有写法，只解决当前明确需求，不主动扩展功能、不引入额外抽象、不做过度设计，能在单个函数内清晰完成的，不拆分多层结构。
+- 代码实现必须遵循最小实现原则：优先复用现有代码和项目既有写法，只解决当前明确需求，不主动扩展功能、不引入额外抽象、不做过度设计，能在单个函数内清晰完成的，不拆分多层结构。
+- 数据库尽量建表只设主键，不设其他约束外键，SQL尽量只做基础操作，逻辑放到代码中去实现。
+- web页面要考虑用户体验，从用户角度设计页面，不应该在页面上出现开发或者运维角度的提示语言，交互需要符合逻辑，方便使用。
+- 除非用户明确要求，否则禁止修改项目README.md文档，不能把README.md当做需求文档来写入业务逻辑等无关内容。
+- 在兼容项目现有环境和依赖版本的前提下，优先采用官方推荐、成熟通用、业界主流、稳定且符合未来趋势的实现方式，避免使用已弃用或明确不推荐的用法。
 
 ```
 
