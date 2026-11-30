@@ -70,20 +70,6 @@ export default defineConfig({
         "data-website-id": "03ba4e01-f061-4ea5-8f1d-6d8c912bb4ab"
       }
     ],
-    //vercel
-    [
-      'script',
-      {},
-      `window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };`,
-    ],
-    // [
-    //   'script',
-    //   { defer: 'true', src: '/vstats/script.js' },
-    // ],
-    // [
-    //   'script',
-    //   { defer: 'true', src: '/svstats/script.js' },
-    // ],
   ],
   // 主题设置
   themeConfig: {
