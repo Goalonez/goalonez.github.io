@@ -2,7 +2,7 @@
 # GitHub Actions 入口：通过 SSH 将静态文件直接同步到固定目录。
 set -euo pipefail
 
-for name in DEPLOY_HOST DEPLOY_USER DEPLOY_SSH_KEY DEPLOY_KNOWN_HOSTS GITHUB_SHA RUNNER_TEMP; do
+for name in DEPLOY_HOST DEPLOY_USER DEPLOY_SSH_KEY DEPLOY_KNOWN_HOSTS GH_TOKEN GITHUB_REPOSITORY GITHUB_SHA RUNNER_TEMP; do
   [[ -n "${!name:-}" ]] || { printf '缺少配置：%s\n' "$name" >&2; exit 1; }
 done
 DEPLOY_PORT=${DEPLOY_PORT:-22}
@@ -22,7 +22,8 @@ for file in index.html 404.html feed.xml; do
 done
 [[ -d "$dist/assets" ]] || { printf '构建产物缺少 assets\n' >&2; exit 1; }
 
-latest_sha=$(git ls-remote --exit-code origin refs/heads/main | cut -f1)
+# 通过工作流只读令牌查询分支，兼容私有仓库且无需持久化 Git 凭据。
+latest_sha=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq '.object.sha')
 if [[ "$latest_sha" != "$GITHUB_SHA" ]]; then
   printf '跳过旧提交，当前 main 已更新。\n'
   exit 0
