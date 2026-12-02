@@ -1,1 +1,2 @@
 # goalonez.github.io
+blog
